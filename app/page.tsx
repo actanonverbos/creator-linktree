@@ -1,98 +1,132 @@
 import Image from "next/image"
-import { CalendarClock, Sparkles } from "lucide-react"
+import { ArrowUpRight, CalendarClock, Sparkles } from "lucide-react"
 
-import { InstagramIcon, YouTubeIcon } from "@/components/brand-icons"
-import { LinkCard, type LinkCardProps } from "@/components/link-card"
+import { AboutDialog } from "@/components/about-dialog"
+import { Availability } from "@/components/availability"
+import {
+  InstagramIcon,
+  VerifiedBadge,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from "@/components/brand-icons"
+import { PortfolioSlideshow } from "@/components/portfolio-slideshow"
+import { SectionLabel } from "@/components/section-label"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Button } from "@/components/ui/button"
+
+const BOOKING_URL = "https://cal.com/isaac-cullinane/1-1?overlayCalendar=true"
 
 const PROFILE = {
   name: "Isaac Cullinane",
-  handle: "@isaaccullinane",
-  bio: "Building high-converting landing pages & sharing what I learn along the way.",
+  bio: "Sharing AI workflows for businesses and building websites that convert.",
 }
 
-const LINKS: LinkCardProps[] = [
+const SCORECARD = {
+  href: "https://www.convert-labs.com/scorecard",
+  label: "See where AI can save you time",
+  description: "Free 2-minute scorecard, built for your business",
+}
+
+const SOCIALS = [
   {
     href: "https://www.youtube.com/channel/UCUrw7rsQTWcmVPty72E5NIw",
     label: "YouTube",
-    sublabel: "Watch my latest videos",
     icon: <YouTubeIcon className="size-6" />,
-    chipClassName: "bg-[#FF0000]",
   },
   {
     href: "https://www.instagram.com/isaaccullinane",
     label: "Instagram",
-    sublabel: "@isaaccullinane",
-    icon: <InstagramIcon className="size-5" />,
-    chipClassName:
-      "bg-[linear-gradient(45deg,#f09433_0%,#e6683c_25%,#dc2743_50%,#cc2366_75%,#bc1888_100%)]",
+    icon: <InstagramIcon className="size-6" />,
   },
   {
-    href: "https://www.convert-labs.com",
-    label: "Convert Labs",
-    sublabel: "Landing page design service",
-    icon: <Sparkles className="size-5" />,
-    chipClassName: "bg-gradient-to-br from-indigo-500 to-violet-600",
-  },
-  {
-    href: "https://cal.com/isaac-cullinane/1-1?overlayCalendar=true",
-    label: "Book a 1-on-1 Call",
-    sublabel: "Grab a time that works for you",
-    icon: <CalendarClock className="size-5" />,
-    chipClassName: "bg-gradient-to-br from-emerald-500 to-teal-600",
-    featured: true,
+    href: "https://wa.me/447401164344",
+    label: "WhatsApp",
+    icon: <WhatsAppIcon className="size-6" />,
   },
 ]
 
 export default function Page() {
   return (
-    <main className="relative flex min-h-svh flex-col items-center overflow-hidden px-5 py-14">
-      {/* Ambient background glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute top-[-10%] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute bottom-[-10%] right-[-5%] h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
-      </div>
-
-      <div className="absolute top-4 right-4">
-        <ThemeToggle />
-      </div>
-
-      <div className="flex w-full max-w-md flex-col items-center">
-        {/* Profile */}
-        <div className="relative">
-          <Image
-            src="/profile.jpeg"
-            alt={PROFILE.name}
-            width={112}
-            height={112}
-            priority
-            className="size-28 rounded-full object-cover ring-4 ring-background shadow-lg"
-          />
+    <main className="flex min-h-svh justify-center px-4 py-6 sm:py-10">
+      <div className="relative h-fit w-full max-w-md rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-7">
+        {/* Top row: status + actions */}
+        <div className="flex items-center justify-between gap-2">
+          <Availability href={BOOKING_URL} />
+          <div className="-mr-1.5 flex items-center">
+            <AboutDialog />
+            <ThemeToggle />
+          </div>
         </div>
 
-        <h1 className="mt-5 text-2xl font-semibold tracking-tight">
+        {/* Profile */}
+        <Image
+          src="/profile.jpeg"
+          alt={PROFILE.name}
+          width={80}
+          height={80}
+          priority
+          className="mt-5 size-16 rounded-2xl border border-border object-cover"
+        />
+        <h1 className="mt-4 flex items-center gap-1.5 text-xl font-semibold tracking-tight">
           {PROFILE.name}
+          <VerifiedBadge className="size-[18px] text-primary" />
         </h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">
-          {PROFILE.handle}
-        </p>
-        <p className="mt-3 max-w-xs text-center text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-foreground/80">
           {PROFILE.bio}
         </p>
 
-        {/* Links */}
-        <div className="mt-9 flex w-full flex-col gap-3">
-          {LINKS.map((link) => (
-            <LinkCard key={link.href} {...link} />
-          ))}
+        {/* Socials + quick book */}
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            {SOCIALS.map((social) => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="-m-1 p-1 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+          <Button variant="secondary" asChild>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+              <CalendarClock />
+              Book a call
+            </a>
+          </Button>
         </div>
 
-        <footer className="mt-12 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} {PROFILE.name}
-        </footer>
+        {/* AI */}
+        <SectionLabel label="AI" className="mt-8" />
+        <a
+          href={SCORECARD.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-4 flex w-full items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground shadow-lg shadow-primary/30 transition-shadow duration-200 hover:shadow-xl hover:shadow-primary/45 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
+            <Sparkles className="size-5" />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="leading-snug font-medium">{SCORECARD.label}</span>
+            <span className="mt-0.5 text-xs text-primary-foreground/80">
+              {SCORECARD.description}
+            </span>
+          </span>
+          <ArrowUpRight className="ml-auto size-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+
+        {/* Website builds */}
+        <SectionLabel label="Website builds" className="mt-8" />
+        <p className="mt-4 text-sm text-foreground/80">
+          Custom websites built to convert, launched in weeks.
+        </p>
+        <div className="mt-4">
+          <PortfolioSlideshow />
+        </div>
       </div>
     </main>
   )

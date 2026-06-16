@@ -28,15 +28,15 @@ export function LinkCard({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group relative flex items-center gap-4 rounded-2xl border bg-card/70 p-3 pr-4 shadow-sm backdrop-blur",
-        "transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md",
+        "group relative flex items-center gap-4 rounded-2xl border bg-card p-3 pr-4",
+        "transition-colors duration-200 hover:bg-accent hover:border-foreground/20",
         "focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-        featured && "border-primary/40 ring-1 ring-primary/20 hover:border-primary/60"
+        featured && "border-primary/40 hover:border-primary/60"
       )}
     >
       <span
         className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm",
+          "flex size-11 shrink-0 items-center justify-center rounded-xl",
           chipClassName
         )}
       >

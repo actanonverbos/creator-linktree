@@ -1,30 +1,62 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Inter } from "next/font/google"
+import { IBM_Plex_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://links.convert-labs.com"
+const TITLE = "Isaac Cullinane | Links"
+const DESCRIPTION =
+  "Isaac Cullinane, founder of Convert Labs. Take the free AI scorecard, see recent website case studies, or book a call."
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
-  title: "Isaac Cullinane — Links",
-  description:
-    "Connect with Isaac Cullinane. YouTube, Instagram, Convert Labs landing page service, and 1-on-1 call booking.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "Isaac Cullinane",
+    "Convert Labs",
+    "AI scorecard",
+    "AI workflows",
+    "web design",
+    "small business websites",
+  ],
+  authors: [{ name: "Isaac Cullinane", url: "https://www.convert-labs.com" }],
+  creator: "Isaac Cullinane",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Isaac Cullinane — Links",
-    description:
-      "YouTube, Instagram, Convert Labs, and 1-on-1 call booking — all in one place.",
+    type: "website",
+    url: "/",
+    siteName: "Isaac Cullinane",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/profile.jpeg",
+        width: 640,
+        height: 640,
+        alt: "Isaac Cullinane",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
+    creator: "@isaac_cullinane",
     images: ["/profile.jpeg"],
   },
-  icons: { icon: "/profile.jpeg" },
+  icons: { icon: "/profile.jpeg", apple: "/profile.jpeg" },
 }
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
-const fontMono = Geist_Mono({
+const fontMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-mono",
 })
 
@@ -39,7 +71,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
-      <body>
+      <body suppressHydrationWarning>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
