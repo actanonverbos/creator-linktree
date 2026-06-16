@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { track } from "@vercel/analytics/react"
 
 import { cn } from "@/lib/utils"
 
@@ -59,7 +60,13 @@ export function Availability({
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => track("book_call", { source: "available" })}
+        className={classes}
+      >
         {body}
       </a>
     )

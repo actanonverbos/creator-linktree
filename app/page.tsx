@@ -12,7 +12,8 @@ import {
 import { PortfolioSlideshow } from "@/components/portfolio-slideshow"
 import { SectionLabel } from "@/components/section-label"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Button } from "@/components/ui/button"
+import { TrackedLink } from "@/components/tracked-link"
+import { buttonVariants } from "@/components/ui/button"
 
 const BOOKING_URL = "https://cal.com/isaac-cullinane/1-1?overlayCalendar=true"
 
@@ -79,8 +80,10 @@ export default function Page() {
         <div className="mt-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             {SOCIALS.map((social) => (
-              <a
+              <TrackedLink
                 key={social.href}
+                event="social"
+                eventData={{ network: social.label }}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -88,20 +91,26 @@ export default function Page() {
                 className="-m-1 p-1 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 {social.icon}
-              </a>
+              </TrackedLink>
             ))}
           </div>
-          <Button variant="secondary" asChild>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-              <CalendarClock />
-              Book a call
-            </a>
-          </Button>
+          <TrackedLink
+            event="book_call"
+            eventData={{ source: "header" }}
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            <CalendarClock />
+            Book a call
+          </TrackedLink>
         </div>
 
         {/* AI */}
         <SectionLabel label="AI" className="mt-8" />
-        <a
+        <TrackedLink
+          event="scorecard"
           href={SCORECARD.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -117,7 +126,7 @@ export default function Page() {
             </span>
           </span>
           <ArrowUpRight className="ml-auto size-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
+        </TrackedLink>
 
         {/* Website builds */}
         <SectionLabel label="Website builds" className="mt-8" />

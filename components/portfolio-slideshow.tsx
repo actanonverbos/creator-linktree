@@ -3,6 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
+import { track } from "@vercel/analytics/react"
 
 import { cn } from "@/lib/utils"
 
@@ -25,6 +26,7 @@ export function PortfolioSlideshow() {
       href={HREF}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => track("portfolio")}
       className="group relative block h-72 overflow-hidden rounded-2xl border border-border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       {IMAGES.map((src, i) => (

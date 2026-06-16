@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { ArrowUpRight, CalendarClock, Info } from "lucide-react"
+import { track } from "@vercel/analytics/react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -62,6 +63,7 @@ export function AboutDialog() {
           href={BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => track("book_call", { source: "about_dialog" })}
           className="group flex w-full items-center gap-4 rounded-2xl bg-primary p-4 text-primary-foreground shadow-lg shadow-primary/30 transition-shadow duration-200 hover:shadow-xl hover:shadow-primary/45 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
